@@ -125,7 +125,7 @@ The teal means *the system vouches for this or is doing it*. In the product UI i
 - keyboard focus (`focus`): the field's look on every control, a 1 px line with a soft 3 px glow; with a 2 px gap in `bg` on an orange or teal fill and on `surface-alt`, so the dark teal never touches orange or teal;
 - `case-surface`, the background of a conversation inside a case.
 
-A check icon always means such a status. It is never a bullet (a list of steps is numbered) and never sits on a setting: "Administrator: Yes" or "Account: On" is plain ink text, because a person set it and the system doesn't vouch for it. People are not the system either: avatars are ink initials on `surface-alt` with a `line` border, never teal. Filters, chips and the reasoning indicator are ink and neutral surfaces.
+A check icon always means such a status. It is never a bullet (a list of steps is numbered) and never sits on a setting: "Administrator: Yes" or "Account: On" is plain ink text, because a person set it and the system doesn't vouch for it. The one exception is the tick beside the chosen option of a list or menu (a select, a menu with one choice, the language in the account menu): it is ink, never teal, and says only which option is chosen, as every list does. People are not the system either: avatars are ink initials on `surface-alt` with a `line` border, never teal. Filters, chips and the reasoning indicator are ink and neutral surfaces.
 
 Warnings and errors are ink with their own icon (triangle, cross, circle-alert). The brand has no red and no yellow; nothing blocks unless the action is impossible.
 
