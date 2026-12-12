@@ -40,6 +40,7 @@ Always write **"premises,"** plural. "Premise" (singular) means an assumption in
   |---|---|---|---|
   | The promise | under your control | op een machine die u beheert | sur une machine que vous contrôlez |
   | The two places | on your premises or with an IT partner you choose | bij u of bij een partner van uw keuze | chez vous ou chez un partenaire de votre choix |
+  | The two places, short (an ad headline) | On-premise or partner-hosted | Bij u of bij uw partner | Chez vous ou votre partenaire |
   | What it is not | no shared cloud | geen gedeelde cloud | sans cloud mutualisé |
 
   Never a bare "no cloud": the hosted option runs in a partner's data centre. "Air-gapped" and "offline" describe the premises only.
