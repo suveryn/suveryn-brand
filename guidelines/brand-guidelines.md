@@ -4,7 +4,7 @@ AI for work that can't leave the premises.
 
 ## What sūveryn is
 
-Sūveryn is private AI for organisations whose work can't leave the premises. It runs on a machine the office controls: on its own premises, or a machine dedicated to it at an IT partner the office chooses, in the EU. It is open source where it touches client data, air-gap capable on the premises and sold through certified partners. Sūveryn Labs supplies no hardware and never hosts it. First market: Belgian notarial offices; then litigation, M&A and IP lawyers. Why it is built this way: [the manifesto](https://github.com/suveryn/suveryn-docs/blob/main/MANIFESTO.md).
+Sūveryn is private AI for organisations whose work can't leave the premises. It runs on a machine the office controls: on its own premises, or a machine dedicated to the office at an IT partner it chooses, in the EU. It is open source where it touches client data, air-gap capable on the premises and sold through certified partners. Sūveryn Labs supplies no hardware and never hosts it. First market: Belgian notarial offices; then litigation, M&A and IP lawyers. Why it is built this way: [the manifesto](https://github.com/suveryn/suveryn-docs/blob/main/MANIFESTO.md).
 
 Two editions: **Sūveryn Open** (free, self-hosted, AGPL, no user limit) and **Sūveryn Enterprise** (certified builds, support, and the profession packs an office buys, sold through partners).
 
@@ -16,7 +16,7 @@ Sūveryn is a phonetic respelling of "sovereign," reflecting the platform's core
 
 Lead with the benefit, not the architecture. The proposition is **"AI for work that can't leave the premises,"** not "an on-premise, open-source, air-gapped AI platform." On-premise, open source and air-gap capability are the reasons the benefit is credible: they support the pitch, they aren't the pitch itself.
 
-The benefit is control: the office decides where its AI runs. Copy says so first, then names the two places (*Wording and spelling*). It doesn't lead with "a server in your office", which is only one of the two.
+The benefit is control: sūveryn runs under the office's control, on its premises or with an IT partner it chooses. Copy says this first, in the words in *Wording and spelling*, and doesn't lead with "a server in your office", which is only one of the two.
 
 ## Tone of voice
 
