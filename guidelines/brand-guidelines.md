@@ -4,7 +4,7 @@ AI for work that can't leave the premises.
 
 ## What sūveryn is
 
-Sūveryn is private AI for organisations whose work can't leave the premises: on-premise, open source where it touches client data, air-gap capable, sold through certified partners. Sūveryn Labs supplies no hardware. First market: Belgian notarial offices; then litigation, M&A and IP lawyers. Why it is built this way: [the manifesto](https://github.com/suveryn/suveryn-docs/blob/main/MANIFESTO.md).
+Sūveryn is private AI for organisations whose work can't leave the premises. It runs on a machine the office controls: on its own premises, or a machine dedicated to the office at an IT partner it chooses, in the EU. It is open source where it touches client data, air-gap capable on the premises and sold through certified partners. Sūveryn Labs supplies no hardware and never hosts it. First market: Belgian notarial offices; then litigation, M&A and IP lawyers. Why it is built this way: [the manifesto](https://github.com/suveryn/suveryn-docs/blob/main/MANIFESTO.md).
 
 Two editions: **Sūveryn Open** (free, self-hosted, AGPL, no user limit) and **Sūveryn Enterprise** (certified builds, support, and the profession packs an office buys, sold through partners).
 
@@ -16,6 +16,8 @@ Sūveryn is a phonetic respelling of "sovereign," reflecting the platform's core
 
 Lead with the benefit, not the architecture. The proposition is **"AI for work that can't leave the premises,"** not "an on-premise, open-source, air-gapped AI platform." On-premise, open source and air-gap capability are the reasons the benefit is credible: they support the pitch, they aren't the pitch itself.
 
+The benefit is control: sūveryn runs under the office's control, on its premises or with an IT partner it chooses. Copy says this first, in the words in *Wording and spelling*, and doesn't lead with "a server in your office", which is only one of the two.
+
 ## Tone of voice
 
 Confident, precise, technically credible, understated. Sober rather than hyped: the visual direction (below) is explicitly inspired by enterprise security vendors like Palo Alto Networks, not by consumer AI marketing. Avoid generic AI-hype language ("revolutionary," "game-changing"); avoid over-explaining architecture before stating the benefit.
@@ -24,7 +26,7 @@ Always write **"premises,"** plural. "Premise" (singular) means an assumption in
 
 ## Wording and spelling
 
-- **Tagline:** "AI for work that can't leave the premises." This exact wording everywhere it appears: the website headline and page title, social images, the web manifest, documentation and repository descriptions. No "Private" in front. "Private AI" is fine as a plain descriptor inside a sentence; it is not part of the tagline.
+- **Tagline:** "AI for work that can't leave the premises." This exact wording everywhere it appears: the website headline and page title, social images, the web manifest, documentation and repository descriptions. No "Private" in front. "Private AI" is fine as a plain descriptor inside a sentence; it is not part of the tagline. The tagline holds for both places, on the premises and partner-hosted; where the place matters, the next sentence names both.
 - **UK English throughout:** organisation, summarise, analyse, colour, grey, licence (the noun; `license` is the verb). Proper names keep their published spelling, such as "Business Source License" and "SIL Open Font License", and so does code, such as the CSS property `color`.
 - **The name:** "sūveryn", lowercase and with the macron, everywhere in running text, mid-sentence and in headings included: "Build your own sūveryn appliance", "Is sūveryn open source?". The wordmark is always lowercase, "sūveryn", set in IBM Plex Mono. Plain "suveryn" appears only where a macron cannot: web addresses, repository and file names, email addresses and identifiers. A capital S is used in these cases only:
   - **At the start of a sentence, and where the name opens a label or a string**, which counts as the start of a sentence: page titles ("Sūveryn setup · Welcome"), the installer bar ("Sūveryn installer"), email subjects ("Sūveryn: email test"), package descriptions ("Sūveryn engine: …"), document titles ("Sūveryn Hardware Benchmark") and the alternative name in the website's search data. The chat interface's test in suveryn-core checks this rule.
@@ -32,7 +34,16 @@ Always write **"premises,"** plural. "Premise" (singular) means an assumption in
   - **The products:** "Sūveryn Open" and "Sūveryn Enterprise".
   - **Two named works:** "the Sūveryn Manifesto" and "the Sūveryn Design System".
 - **Edition names:** "Sūveryn Open" and "Sūveryn Enterprise". Never "Community" or "Commercial" as edition names.
-- **Terms:** "on-premise" as the adjective (an on-premise platform); "open source" as a noun and "open-source" as an adjective; "air-gapped" as the adjective and "air-gap capable"; "premises" always plural.
+- **Control, in three languages.** The words for where sūveryn runs:
+
+  | | English | Dutch | French |
+  |---|---|---|---|
+  | The promise | under your control | op een machine die u beheert | sur une machine que vous contrôlez |
+  | The two places | on your premises or with an IT partner you choose | bij u of bij een partner van uw keuze | chez vous ou chez un partenaire de votre choix |
+  | What it is not | no shared cloud | geen gedeelde cloud | sans cloud mutualisé |
+
+  Never a bare "no cloud": the hosted option runs in a partner's data centre. "Air-gapped" and "offline" describe the premises only.
+- **Terms:** "on-premise" as the adjective (an on-premise platform); "partner-hosted" as the adjective for the other place (a partner-hosted appliance); "open source" as a noun and "open-source" as an adjective; "air-gapped" as the adjective and "air-gap capable"; "premises" always plural.
 - **Legal entity:** "Sūveryn Labs Ltd" in formal text.
 - **Dutch and French are formal:** *u* and *uw*, *vous*. Wherever the product, the site or the docs are translated.
 - **No em dashes** in any copy: interface, site, docs, commits and PRs. A colon, a comma or two sentences instead.
