@@ -16,7 +16,7 @@ Start with [guidelines/brand-guidelines.md](guidelines/brand-guidelines.md). For
 
 ## Rules
 
-- **`tokens/tokens.json` is written, never edited.** `tokens/palette.py` holds the palette's rules (OKLCH, one neutral hue, even lightness steps, hover and ink as fixed offsets) and the type scale (fourteen named styles); run it to regenerate, `--check` verifies every value and every contrast pair. CI fails if the file is stale.
+- **`tokens/tokens.json` is written, never edited.** `tokens/palette.py` holds the palette's rules (OKLCH, one neutral hue, even lightness steps, hover and ink as fixed offsets), the type scale (fourteen named styles), the radii and the shadows (three levels); run it to regenerate, `--check` verifies every value and every contrast pair. CI fails if the file is stale.
 - **Every text colour passes 4.5:1**, measured from OKLCH lightness. Never white text on the accent orange or teal: use `on-accent`.
 - **A new size or colour is added to the brand first**, with its rule, then used in a product. Core's chat UI and the appliance's theme copy this repository at a pinned commit and fail tests on a drift or a literal.
 - **Two themes differ on purpose**: dark is the brand and marketing identity; light is the product UI.

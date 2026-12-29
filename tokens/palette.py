@@ -1,8 +1,8 @@
-"""The palette, the type scale and the overlay icons as rules (tokens v3.7): one neutral hue, even lightness steps,
-hover, ink and boundary states as fixed lightness offsets on the family's hue; and the text styles
-every surface may use, each a name with a size, line height and weight. Writes the ``value`` and
-``srgb`` of every colour token and the ``type.groups`` styles in tokens/tokens.json from these
-rules, and reports the contrast of the pairs the guidelines verify. Run from the repository root:
+"""The palette, the type scale, the corner radii, the shadows and the overlay icons as rules (tokens v3.8): one
+neutral hue, even lightness steps, hover, ink and boundary states as fixed lightness offsets on the
+family's hue; and the text styles every surface may use, each a name with a size, line height and
+weight. Writes the ``value`` and ``srgb`` of every colour token, the ``type.groups`` styles and the
+``radius``, ``shadow`` and ``badge`` groups in tokens/tokens.json from these rules, and reports the contrast of the pairs the guidelines verify. Run from the repository root:
 
     python3 tokens/palette.py            write tokens.json and print the contrast table
     python3 tokens/palette.py --check    exit 1 if tokens.json differs from the rules, or a pair fails
@@ -39,6 +39,7 @@ NEUTRALS = {
 # Translucent neutrals: the text (light) or bg (dark) hue with an alpha, as before.
 ALPHAS = {
     "line":        {"light": ("text", 0.12), "dark": ("text", 0.12)},
+    "line-raised": {"light": ("text", 0.08), "dark": ("text", 0.08)},   # v3.8: under shadow-raised, which draws the edge too
     "text-dim":    {"light": ("text", 0.62), "dark": ("text", 0.66)},
     "text-dimmer": {"light": ("text", 0.55), "dark": ("text", 0.51)},
 }
@@ -104,6 +105,9 @@ NEW_TOKENS = {
                 "legend and Show table. Charts only."),
     "chart-3": "Third chart series: sky blue (tokens v3.4). Charts only.",
     "chart-4": "Fourth chart series: moss green (tokens v3.4). A fifth series becomes Other. Charts only.",
+    "line-raised": (
+        "The border of a thing with shadow-raised (tokens v3.8): the line at 0.08 instead of 0.12, so the "
+        "border and the shadow don't both draw the same edge. Nowhere else."),
 }
 
 # ---------------------------------------------------------------- the type scale (v3.2)
@@ -143,6 +147,50 @@ TYPE_USAGE = {
     "wordmark": "The sūveryn wordmark at header scale, next to a 30px mark with a 12px gap. IBM Plex Mono is reserved for this one use: never body copy, never UI labels (originally JetBrains Mono; switched for slightly more open spacing at small sizes).",
     "wordmark-lg": "The wordmark as a hero, on the appliance's setup page (26px below 480px). Never elsewhere.",
 }
+
+# ---------------------------------------------------------------- corner radii
+RADII = {
+    "radius-sm":   ("6px", "Buttons, inputs, small interactive controls."),
+    "radius-md":   ("10px", "Cards, tiles, dropdown-style surfaces."),
+    "radius-lg":   ("14px", "Larger panels, the chat-interface visual card, message bubbles, the message box: it grows "
+                            "while someone types, so it is not a pill."),
+    "radius-pill": ("9999px", "Chips, pill buttons, avatars."),
+}
+
+
+def radius_group() -> dict:
+    return {"tokens": [{"name": n, "value": v, "usage": u} for n, (v, u) in RADII.items()]}
+
+
+# ---------------------------------------------------------------- depth (v3.8)
+# Three levels, and nothing between them. Each is two shadows, a tight one that draws the edge and a wide
+# one that lifts: (y px, blur px, alpha in light, alpha in dark). The colour is the ink in the light theme
+# and black in the dark one, where the page is nearly as dark as the ink.
+SHADOWS = {
+    "shadow-raised":  ((1, 2, 0.06, 0.30), (6, 20, 0.08, 0.30)),
+    "shadow-overlay": ((2, 4, 0.06, 0.35), (12, 32, 0.14, 0.50)),
+    "shadow-dialog":  ((4, 8, 0.06, 0.40), (20, 56, 0.22, 0.65)),
+}
+SHADOW_USAGE = {
+    "shadow-raised": "On the page: the message box, a card in a conversation that asks for an answer, the page that says "
+                     "sūveryn didn't load. With line-raised as its border.",
+    "shadow-overlay": "Over the page: menus, pop-ups, choice lists.",
+    "shadow-dialog": "Stops the page: dialogs, sheets on a phone, drawers.",
+}
+
+
+def shadow_group() -> dict:
+    def css(layers, theme):
+        L, C = NEUTRALS["ink"]["light"]
+        base = f"{L:.4f} {C:.4f} {NEUTRAL_HUE:.2f}" if theme == "light" else "0 0 0"
+        return ", ".join(f"0 {y}px {blur}px oklch({base} / {light if theme == 'light' else dark:g})"
+                         for y, blur, light, dark in layers)
+
+    return {"rules": ("tokens/palette.py SHADOWS: three levels and nothing between them; the ink with an alpha in the "
+                      "light theme, black in the dark one. What isn't named here is flat."),
+            "tokens": [{"name": n, "value": {t: css(layers, t) for t in ("light", "dark")}, "usage": SHADOW_USAGE[n]}
+                       for n, layers in SHADOWS.items()]}
+
 
 # ---------------------------------------------------------------- overlay icons (v3.5)
 # A small icon over the corner of another (a badge): one fixed size per size of what it sits on, not a
@@ -355,11 +403,11 @@ def main() -> None:
                 elif "srgb" in token:
                     del token["srgb"]
     want_groups = type_groups(data["type"]["groups"])
-    if check:
-        if data.get("badge") != badge_group():
-            problems.append("badge: tokens.json differs from BADGES")
-    else:
-        data["badge"] = badge_group()
+    for name, group in (("radius", radius_group()), ("shadow", shadow_group()), ("badge", badge_group())):
+        if not check:
+            data[name] = group
+        elif data.get(name) != group:
+            problems.append(f"{name}: tokens.json differs from the rules")
     if check:
         have = {s["name"]: {k: v for k, v in s.items() if k != "usage"} for g in data["type"]["groups"] for s in g["styles"]}
         want = {s["name"]: {k: v for k, v in s.items() if k != "usage"} for g in want_groups for s in g["styles"]}
@@ -410,7 +458,7 @@ def main() -> None:
         if min(by_l, by_wcag) < need:
             problems.append(f"{theme}: {fg} on {bg} is {by_l:.2f}:1 (OKLCH) / {by_wcag:.2f}:1 (WCAG), needs {need}:1")
     if not check:
-        data["version"] = "3.7"
+        data["version"] = "3.8"
         data["colorRules"] = ("tokens/palette.py: one neutral hue (258°), even lightness steps per theme, hover, "
                               "ink and boundary states as fixed lightness offsets on the accent's and the teal's hue, the case "
                               "surface a neutral lightness on the teal's hue, the violet (confidential, chart-1) on 300° and the "

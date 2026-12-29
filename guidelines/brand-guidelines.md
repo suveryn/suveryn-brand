@@ -64,7 +64,7 @@ Both themes share the same token names and the same accent colours: only the neu
 
 Every colour in `tokens.json` is an `oklch()` value (CSS Color 4), written by the rules in `tokens/palette.py` (*The palette's rules* below): lightness 0 to 1, chroma, hue in degrees, and an alpha after `/` for the translucent ones. That is what goes into CSS as it is; browsers have drawn OKLCH since 2023 (Chrome 111, Safari 15.4, Firefox 113), so no fallback is written. Beside each value, `srgb` holds the same colour as sRGB hex (with its alpha), for tools that can't read OKLCH; it is derived, never the source. The two are kept equal by `tokens/to_oklch.py --check`.
 
-Why OKLCH: it is the space the contrast rule already reasons in. A hover state, a dimmer text level or a wash is a change of lightness or alpha on the same hue, visibly even across the orange, the teal and the neutrals, and a future dark theme or a new accent is made the same way. Derived colours in product CSS (a wash of the teal, a shadow of the ink) are written as `oklch()` on the token's own lightness, chroma and hue with an alpha, never as a new hex.
+Why OKLCH: it is the space the contrast rule already reasons in. A hover state, a dimmer text level or a wash is a change of lightness or alpha on the same hue, visibly even across the orange, the teal and the neutrals, and a future dark theme or a new accent is made the same way. Derived colours in product CSS (a wash of the teal) are written as `oklch()` on the token's own lightness, chroma and hue with an alpha, never as a new hex.
 
 ## The one hard contrast rule
 
@@ -110,7 +110,7 @@ Three colours carry meaning in the product, each one thing; everything else is i
 
 | Colour | Only for | Never for |
 |---|---|---|
-| Ink and its greys (`text`, `text-dim`, `text-dimmer`, `line`, `surface`, `surface-alt`, `band`, `row-hover`) | everything else: text, borders, outlined buttons, a hovered or selected row, navigation, warnings and errors with their icon | |
+| Ink and its greys (`text`, `text-dim`, `text-dimmer`, `line`, `line-raised`, `surface`, `surface-alt`, `band`, `row-hover`) | everything else: text, borders, outlined buttons, a hovered or selected row, navigation, warnings and errors with their icon | |
 | Orange (`accent`, `accent-hover`, `accent-ink`) | the one main action of a view or dialog, *New*, send, text actions | navigation, highlighting, selection, hover |
 | Teal (`teal`, `teal-ink`, `focus`, `case-surface`) | a system status (below) and keyboard focus | highlighting a row, a selection, a hover, decoration |
 | Violet (`confidential`) | strictly confidential | anything else |
@@ -207,6 +207,25 @@ Three things are not on the grid, on purpose:
 
 Type has its own scale (above), and corner radii (`radius-sm` 6 px, `radius-md` 10, `radius-lg` 14) round corners rather than space things, so neither follows the grid. When a value falls between two steps, it takes the one that is a multiple of 8 (6 becomes 8, 10 becomes 8, 14 becomes 16), unless that visibly breaks the layout. The grid holds on the boards as well as in the code, so the two measure the same (decided 8 November 2026).
 
+## Depth
+
+The product is flat: a step in tone and a hairline (`line`) separate one area from the next. A shadow says one thing only: this lies above the page. There are three levels and nothing between them, the `shadow` group in `tokens.json`, written by `tokens/palette.py` from `SHADOWS` and checked by `--check`.
+
+| Token | Level | Only for |
+|---|---|---|
+| `shadow-raised` | on the page | the message box, a card in a conversation that asks for an answer, the page that says sūveryn didn't load |
+| `shadow-overlay` | over the page | menus, pop-ups, choice lists |
+| `shadow-dialog` | stops the page | dialogs, sheets on a phone, drawers |
+
+- **Everything else is flat:** the side column, the header, panels, tables, tiles, messages, notices, buttons and fields.
+- **A raised thing has a softer border**, `line-raised` (the line at 0.08 instead of 0.12), so the border and the shadow don't both draw the same edge.
+- **The colour** is the ink with an alpha in the light theme and black in the dark one; never orange, never teal. The value goes into CSS as it is and has no `srgb` beside it.
+- **In the dark theme a shadow hardly shows**, so a menu or a dialog there also sits on `surface-alt`, one step lighter than `bg`, with a `line` border. On `case-surface`, which is as light as `surface-alt`, only the border and the shadow set it apart.
+- **A ring is a line, not a level:** the focus ring, or the ring around a selected card, may be drawn with `box-shadow` too. On a raised thing, the focus ring is drawn together with its shadow and doesn't replace it.
+- **A screen has no shadow value of its own.** A new level is added here first, with its rule.
+
+A small fixed scale is how design systems do this; the names *raised* and *overlay* are [Atlassian's](https://atlassian.design/foundations/elevation).
+
 ## Iconography
 
 **Lucide** (ISC licence, MIT-compatible; the subset of icons derived from Feather is MIT) is the icon library for all UI chrome: navigation, buttons, status indicators. This was decided after a separate design-system export surfaced "Untitled UI" as the apparent icon set in use, which turned out to be a paid, commercially licensed kit with no confirmed rights to reuse outside its original project. What was actually doing the visual work in that export was Lucide, used as a free stand-in because it shares Untitled UI's stroke style, so Lucide became the real, permanently-adopted choice rather than chasing a licence sūveryn never had. Both licences are permissive but require the copyright and permission notice to travel with copies, so keep Lucide's licence text with any distributed copy of the icons (the site and the chat visual embed several as inline SVG).
@@ -263,6 +282,21 @@ Nav/header usage: 30px icon, 22px wordmark, 12px gap between them: this exact ra
 The chat interface deliberately does not give the assistant's reply a message bubble: only the user's turn gets one. This is the interface's most recognisable trait, chosen because it reads as a considered answer sitting on the page rather than a chat-widget reply in a box. The chat interface in [suveryn-core](https://github.com/suveryn/suveryn-core) implements both halves (`UserMessage` and `AssistantMessage` in `packages/chat-ui`); they are not interchangeable, and giving the assistant a bubble "for symmetry" undoes the reason this pattern was chosen.
 
 File attachments belong with the message that introduces them (the user's turn), not retrofitted onto the reply as a citation: a citation and an attachment are different things and should not share one visual treatment.
+
+## One look for every message
+
+Every conversation is drawn the same way, personal or in a case, on a wide screen or a phone.
+
+| Part | Look |
+|---|---|
+| A person's message | `surface-alt` (dark theme: `surface`, because `case-surface` is as light as `surface-alt` there), no border, `radius-lg`, 16 px of padding all round |
+| Sūveryn's answer | no bubble (above) |
+| Name and time under a message | `caption` in `text-dimmer` |
+| A file on a message | `bg`, a `line` border, `radius-sm`, `caption` |
+| A card that asks for an answer | `bg`, a `line-raised` border, `radius-md`, `shadow-raised` |
+| The message box (the composer) | `bg`, a `line-raised` border, `radius-lg`, `shadow-raised`; not a pill, on a phone either: it grows while someone types |
+
+A message is flat, because it is the record of what was said. What still asks something of the person is raised (*Depth*).
 
 ## Further reading
 
