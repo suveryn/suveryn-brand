@@ -14,7 +14,7 @@ Sūveryn is a phonetic respelling of "sovereign," reflecting the platform's core
 
 ## Positioning
 
-Lead with the benefit, not the architecture. The proposition is **"AI for work that can't leave the premises,"** not "an on-premise, open-source, air-gapped AI platform." On-premise, open source and air-gap capability are the reasons the benefit is credible: they support the pitch, they aren't the pitch itself.
+Lead with the benefit, not the architecture. The proposition is **"AI for work that can't leave the premises,"** not "an on-premises, open-source, air-gapped AI platform." On-premises, open source and air-gap capability are the reasons the benefit is credible: they support the pitch, they aren't the pitch itself.
 
 The benefit is control: sūveryn runs under the office's control, on its premises or with an IT partner it chooses. Copy says this first, in the words in *Wording and spelling*, and doesn't lead with "a server in your office", which is only one of the two.
 
@@ -40,11 +40,11 @@ Always write **"premises,"** plural. "Premise" (singular) means an assumption in
   |---|---|---|---|
   | The promise | under your control | op een machine die u beheert | sur une machine que vous contrôlez |
   | The two places | on your premises or with an IT partner you choose | bij u of bij een partner van uw keuze | chez vous ou chez un partenaire de votre choix |
-  | The two places, short (an ad headline) | On-premise or partner-hosted | Bij u of bij uw partner | Chez vous ou votre partenaire |
+  | The two places, short (an ad headline) | On-premises or partner-hosted | Bij u of bij uw partner | Chez vous ou votre partenaire |
   | What it is not | no shared cloud | geen gedeelde cloud | sans cloud mutualisé |
 
   Never a bare "no cloud": the hosted option runs in a partner's data centre. "Air-gapped" and "offline" describe the premises only.
-- **Terms:** "on-premise" as the adjective (an on-premise platform); "partner-hosted" as the adjective for the other place (a partner-hosted appliance); "open source" as a noun and "open-source" as an adjective; "air-gapped" as the adjective and "air-gap capable"; "premises" always plural.
+- **Terms:** "on-premises" as the adjective, with the s (an on-premises platform), in English only: Dutch keeps the loanword "on-premise"; "partner-hosted" as the adjective for the other place (a partner-hosted appliance); "open source" as a noun and "open-source" as an adjective; "air-gapped" as the adjective and "air-gap capable"; "premises" always plural.
 - **Legal entity:** "Sūveryn Labs Ltd" in formal text.
 - **Dutch and French are formal:** *u* and *uw*, *vous*. Wherever the product, the site or the docs are translated.
 - **No em dashes** in any copy: interface, site, docs, commits and PRs. A colon, a comma or two sentences instead.
