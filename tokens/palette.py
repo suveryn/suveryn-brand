@@ -1,4 +1,4 @@
-"""The palette, the type scale, the corner radii, the shadows and the overlay icons as rules (tokens v3.8): one
+"""The palette, the type scale, the corner radii, the shadows and the overlay icons as rules (tokens v3.9): one
 neutral hue, even lightness steps, hover, ink and boundary states as fixed lightness offsets on the
 family's hue; and the text styles every surface may use, each a name with a size, line height and
 weight. Writes the ``value`` and ``srgb`` of every colour token, the ``type.groups`` styles and the
@@ -151,6 +151,7 @@ TYPE_USAGE = {
 # ---------------------------------------------------------------- corner radii
 RADII = {
     "radius-sm":   ("6px", "Buttons, inputs, small interactive controls."),
+    "radius-notice": ("8px", "A notice box, and nothing else (tokens v3.9)."),
     "radius-md":   ("10px", "Cards, tiles, dropdown-style surfaces."),
     "radius-lg":   ("14px", "Larger panels, the chat-interface visual card, message bubbles, the message box: it grows "
                             "while someone types, so it is not a pill."),
@@ -458,7 +459,7 @@ def main() -> None:
         if min(by_l, by_wcag) < need:
             problems.append(f"{theme}: {fg} on {bg} is {by_l:.2f}:1 (OKLCH) / {by_wcag:.2f}:1 (WCAG), needs {need}:1")
     if not check:
-        data["version"] = "3.8"
+        data["version"] = "3.9"
         data["colorRules"] = ("tokens/palette.py: one neutral hue (258°), even lightness steps per theme, hover, "
                               "ink and boundary states as fixed lightness offsets on the accent's and the teal's hue, the case "
                               "surface a neutral lightness on the teal's hue, the violet (confidential, chart-1) on 300° and the "
