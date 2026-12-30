@@ -173,12 +173,12 @@ A table's header and its footer sit on `band`, the small step from the page (the
 Three families, three distinct jobs, never swapped:
 
 - **Space Grotesk**: headings and display text. Tested directly against IBM Plex Sans (the mono's own sibling family) for full tonal consistency with the wordmark, and deliberately kept: Space Grotesk's rounder, slightly more characterful letterforms read as a touch more approachable than the otherwise serious palette, which was judged a feature, not a drift from the brand.
-- **Inter**: all body copy and UI text. The workhorse. Everything that isn't a heading or the wordmark.
-- **IBM Plex Mono**: the wordmark, and only the wordmark. Chosen over JetBrains Mono for its slightly more open spacing at small sizes. Using this font anywhere else (labels, body copy, code blocks) is a brand violation, not a style choice.
+- **Inter**: all body copy and UI text. The workhorse. Everything that isn't a heading, code or the wordmark.
+- **IBM Plex Mono**: the wordmark, and code: code should look like code. Chosen over JetBrains Mono for its slightly more open spacing at small sizes. Using this font anywhere else (labels, body copy) is a brand violation, not a style choice.
 
 ### The type scale
 
-Every text style a surface may use is named in `tokens.json` (`type.groups`), written by `tokens/palette.py` from `TYPE_SCALE`, and checked by `--check`. A surface uses these and nothing else: no size that isn't on this list. These fourteen are the styles the chat UI, the appliance's setup page, the login page and the website need, named once.
+Every text style a surface may use is named in `tokens.json` (`type.groups`), written by `tokens/palette.py` from `TYPE_SCALE`, and checked by `--check`. A surface uses these and nothing else: no size that isn't on this list. These fifteen are the styles the chat UI, the appliance's setup page, the login page and the website need, named once.
 
 | Style | Family | Size | Line height | Weight | Used for |
 |---|---|---|---|---|---|
@@ -194,6 +194,7 @@ Every text style a surface may use is named in `tokens.json` (`type.groups`), wr
 | `ui-sm` | Inter | 13px | 1.5 | 400 | Hints and errors, table cells, menu items, the access log |
 | `caption` | Inter | 12px | 1.5 | 400 | Fine print, timestamps, metadata, chart legends and axes |
 | `label` | Inter | 11px | 1.3 | 600, uppercase, 0.04em | Section labels, eyebrows, the citation marker |
+| `code` | IBM Plex Mono | 13.5px | 1.55 | 500 | Code: a sample of a file, a command |
 | `wordmark` | IBM Plex Mono | 22px | 1 | 500 | The wordmark at header scale |
 | `wordmark-lg` | IBM Plex Mono | 32px | 1 | 500 | The wordmark as a hero, on the setup page only |
 

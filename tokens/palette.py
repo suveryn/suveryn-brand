@@ -1,4 +1,4 @@
-"""The palette, the type scale, the corner radii, the shadows and the overlay icons as rules (tokens v3.9): one
+"""The palette, the type scale, the corner radii, the shadows and the overlay icons as rules (tokens v3.10): one
 neutral hue, even lightness steps, hover, ink and boundary states as fixed lightness offsets on the
 family's hue; and the text styles every surface may use, each a name with a size, line height and
 weight. Writes the ``value`` and ``srgb`` of every colour token, the ``type.groups`` styles and the
@@ -128,6 +128,7 @@ TYPE_SCALE = {
     "ui-sm":       ("Body", "13px", "1.5", 400, {}),
     "caption":     ("Body", "12px", "1.5", 400, {}),
     "label":       ("Body", "11px", "1.3", 600, {"letterSpacing": "0.04em"}),
+    "code":        ("Code", "13.5px", "1.55", 500, {}),   # v3.10
     "wordmark":    ("Wordmark", "22px", "1", 500, {}),
     "wordmark-lg": ("Wordmark", "32px", "1", 500, {}),
 }
@@ -144,7 +145,8 @@ TYPE_USAGE = {
     "ui-sm": "Dense secondary UI text: hints and errors under a field, table cells, menu items and select buttons, the access log, chart tables.",
     "caption": "Fine print, disclaimers, timestamps, metadata under a title, chart legends and axes, text buttons in a list.",
     "label": "Section labels and eyebrow text, set in uppercase in use; also the citation marker in an answer.",
-    "wordmark": "The sūveryn wordmark at header scale, next to a 30px mark with a 12px gap. IBM Plex Mono is reserved for this one use: never body copy, never UI labels (originally JetBrains Mono; switched for slightly more open spacing at small sizes).",
+    "code": "Code: a sample of a file, a command. Never a label, never body copy.",
+    "wordmark": "The sūveryn wordmark at header scale, next to a 30px mark with a 12px gap. IBM Plex Mono is for the wordmark and for code: never body copy, never UI labels (originally JetBrains Mono; switched for slightly more open spacing at small sizes).",
     "wordmark-lg": "The wordmark as a hero, on the appliance's setup page (26px below 480px). Never elsewhere.",
 }
 
@@ -459,7 +461,7 @@ def main() -> None:
         if min(by_l, by_wcag) < need:
             problems.append(f"{theme}: {fg} on {bg} is {by_l:.2f}:1 (OKLCH) / {by_wcag:.2f}:1 (WCAG), needs {need}:1")
     if not check:
-        data["version"] = "3.9"
+        data["version"] = "3.10"
         data["colorRules"] = ("tokens/palette.py: one neutral hue (258°), even lightness steps per theme, hover, "
                               "ink and boundary states as fixed lightness offsets on the accent's and the teal's hue, the case "
                               "surface a neutral lightness on the teal's hue, the violet (confidential, chart-1) on 300° and the "
