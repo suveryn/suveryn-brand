@@ -188,9 +188,9 @@ Every text style a surface may use is named in `tokens.json` (`type.groups`), wr
 | `subtitle` | Space Grotesk | 18px | 1.3 | 600 | Card and step titles that need more than h3, FAQ questions |
 | `h3` | Space Grotesk | 15px | 1.3 | 600 | Small card titles, conversation titles, component labels |
 | `body` | Inter | 15px | 1.6 | 400 | Running text, the composer, fields |
-| `control` | Inter | 14.5px | 1.2 | 600 | Buttons, tabs, navigation links, the titles of rows and options |
-| `ui` | Inter | 14.5px | 1.4 | 400 | Compact UI text at the control's size: status rows, the login page's fields |
-| `body-sm` | Inter | 13.5px | 1.55 | 400 | Chat messages, card copy, dialog text, notices, small buttons |
+| `control` | Inter | 14.5px | 1.2 | 600 | Buttons, tabs, navigation links other than a side menu's, the titles of rows and options |
+| `ui` | Inter | 14.5px | 1.4 | 400 | Compact UI text at the control's size: status rows, the login page's fields, the rows of the chat's left column |
+| `body-sm` | Inter | 13.5px | 1.55 | 400 | Chat messages, card copy, dialog text, notices, small buttons, the side menu of Administration and the account page (the current item at 600) |
 | `ui-sm` | Inter | 13px | 1.5 | 400 | Hints and errors, table cells, menu items, the access log |
 | `caption` | Inter | 12px | 1.5 | 400 | Fine print, timestamps, metadata, chart legends and axes |
 | `label` | Inter | 11px | 1.3 | 600, uppercase, 0.04em | Section labels, eyebrows, the citation marker |
