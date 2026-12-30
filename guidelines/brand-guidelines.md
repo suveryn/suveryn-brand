@@ -106,7 +106,7 @@ Changing a rule changes every colour it governs, consistently; that is the point
 
 ## What each colour means
 
-Three colours carry meaning in the product, each one thing; everything else is ink on neutral surfaces. A colour that marks everything marks nothing, and the interface keeps as few colours as it can: a new use of a colour fits this table, or the table changes first.
+In the product three colours carry meaning, each one thing; everything else is ink on neutral surfaces. This is the product's rule: the chat UI, the web setup, the sign-in and what else runs on an appliance. The website has more room (*On the website*, below). A colour that marks everything marks nothing, and the interface keeps as few colours as it can: a new use of a colour fits this table, or the table changes first.
 
 | Colour | Only for | Never for |
 |---|---|---|
@@ -141,9 +141,13 @@ A check icon on its own means such a status. It is never a bullet (a list of ste
 
 Warnings and errors are ink with their own icon (triangle, cross, circle-alert). The brand has no red and no yellow; nothing blocks unless the action is impossible.
 
+### On the website
+
+On the website, teal and orange may also decorate, such as in labels, icons, card borders and taglines. Its links may be teal, and the line under its active tab orange. White text on either colour stays forbidden, as everywhere (*The one hard contrast rule*).
+
 ### Notices
 
-One notice box everywhere: `surface-alt` in the light theme and `surface` in the dark theme (one step lighter than both the page and a dialog, which sits on `surface-alt` there), with a `line` border, radius 8, the icon on the left, `body-sm` text. The icon and the colour of the text carry the meaning (`teal-ink` for a good system status, ink otherwise), never the box: no white variant, no heavier border for an error.
+One notice box everywhere: `surface-alt` in the light theme and `surface` in the dark theme (one step lighter than both the page and a dialog, which sits on `surface-alt` there), with a `line` border, `radius-notice` (8 px, for notices only), the icon on the left, `body-sm` text. The icon and the colour of the text carry the meaning (`teal-ink` for a good system status, ink otherwise), never the box: no white variant, no heavier border for an error.
 
 ### The violet: strictly confidential, and the first chart series
 
@@ -205,7 +209,7 @@ Three things are not on the grid, on purpose:
 - **Optical nudges of 1 to 3 px:** a dot lowered to sit on the first line of its label, an icon raised to the text's centre.
 - **A padding one less than a step (7, 11, 15 px)** where a 1 px border makes up the rest, so the box itself stays on the grid: a 44 px field is 20 px of text, 11 px of padding and a 1 px border on each side.
 
-Type has its own scale (above), and corner radii (`radius-sm` 6 px, `radius-md` 10, `radius-lg` 14) round corners rather than space things, so neither follows the grid. When a value falls between two steps, it takes the one that is a multiple of 8 (6 becomes 8, 10 becomes 8, 14 becomes 16), unless that visibly breaks the layout. The grid holds on the boards as well as in the code, so the two measure the same (decided 8 November 2026).
+Type has its own scale (above), and corner radii (`radius-sm` 6 px, `radius-notice` 8, `radius-md` 10, `radius-lg` 14) round corners rather than space things, so neither follows the grid. When a value falls between two steps, it takes the one that is a multiple of 8 (6 becomes 8, 10 becomes 8, 14 becomes 16), unless that visibly breaks the layout. The grid holds on the boards as well as in the code, so the two measure the same (decided 8 November 2026).
 
 ## Depth
 
